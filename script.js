@@ -1,0 +1,67 @@
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (n) => Math.min(1, Math.max(0, n));
+
+  // KnowItWhere holds still while its phone moves through three screens.
+  // Without motion, or on small screens, all three simply sit in a row.
+  if (!still) document.documentElement.classList.add('pin');
+  const kiw = $('.kiw'), shots = $$('.kiw .phone'), steps = $$('.kiw .steps li'), heroPhones = $$('.lineup .phone'), fan = $('.fan');
+  const wide = matchMedia('(min-width: 900px)');
+  const drift = [-26, -70, -48, -14];
+
+  const draw = () => {
+    const vh = innerHeight, box = kiw.getBoundingClientRect();
+    const at = wide.matches && !still ? Math.min(2, Math.floor(clamp(-box.top / (box.height - vh)) * 3)) : -1;
+    shots.forEach((p, i) => { p.classList.toggle('was', at > -1 && i < at); p.classList.toggle('next', at > -1 && i > at); });
+    steps.forEach((s, i) => s.classList.toggle('on', i === at));
+    if (still) return;
+    if (scrollY < vh) heroPhones.forEach((p, i) => p.style.setProperty('--s', drift[i] * scrollY / vh));
+    const f = fan.getBoundingClientRect();
+    if (f.top < vh && f.bottom > 0) fan.style.setProperty('--p', clamp((vh - f.top) / (f.height * .85)).toFixed(3));
+  };
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  draw();
+
+  // Films play only while they are on screen.
+  const films = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => {
+    if (on && !still) v.play().catch(() => {}); else v.pause();
+  }), { threshold: .35 });
+  $$('video.loop').forEach((v) => { if (still) v.controls = true; films.observe(v); });
+
+  // Only one film has sound at a time.
+  const talkies = $$('.film').map((box) => ({ v: $('video', box), b: $('.sound', box) }));
+  const speak = ({ v, b }, on) => { v.muted = !on; b.textContent = on ? 'Turn sound off' : 'Play with sound'; b.setAttribute('aria-pressed', on); };
+  talkies.forEach((t) => t.b.addEventListener('click', () => {
+    const on = t.v.muted;
+    talkies.forEach((o) => speak(o, o === t && on));
+    if (on) t.v.currentTime = 0;
+    t.v.play().catch(() => {});
+  }));
+
+  // The wheel's six segments, clockwise from the pointer, named as in the app.
+  const meals = ['Chef’s Surprise', 'Spicy Kick', 'Cosy & Smoky', 'Sweet Treat', 'Quick Bite', 'Chef’s Gamble'];
+  const disc = $('#disc'), won = $('#won'), spin = $('#spin');
+  let turn = 0;
+  spin.addEventListener('click', () => {
+    const pick = Math.floor(Math.random() * 6), stop = 330 - pick * 60 + (Math.random() * 40 - 20);
+    turn += 360 * 5 + ((stop - turn) % 360 + 360) % 360;
+    disc.style.transform = `rotate(${turn}deg)`;
+    won.textContent = ''; spin.disabled = true;
+    setTimeout(() => { won.textContent = `${meals[pick]} it is.`; spin.disabled = false; spin.textContent = 'Spin again'; }, still ? 0 : 4250);
+  });
+
+  const rail = $('#rail');
+  $$('.arrows button').forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: b.dataset.by * rail.clientWidth * .7, behavior: still ? 'auto' : 'smooth' })));
+
+  // The dock marks the app you are looking at.
+  const tabs = new Map($$('.dock a').map((a) => [a.hash.slice(1), a]));
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    const a = tabs.get(e.target.id);
+    if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  }), { rootMargin: '-50% 0px -49% 0px' });
+  tabs.forEach((_, id) => seen.observe(document.getElementById(id)));
+}
