@@ -153,7 +153,7 @@ footer .links{margin-block:34px clamp(60px,9vw,130px)}
 
 @media(max-width:899px){
   
-  .me .wrap{grid-template-columns:1fr}.hello{width:min(100%,340px);margin-inline:0}
+  .me .wrap{grid-template-columns:1fr}.hello{width:min(100%,340px,66svh);margin-inline:0}
 }
 @media(max-width:899px) and (orientation:portrait){
   .hero{max-height:none}h1{font-size:15.4vw;line-height:.92}h1 span{display:block}
