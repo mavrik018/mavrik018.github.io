@@ -146,6 +146,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .me .wrap>div{display:grid;gap:22px}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 28px;margin-top:8px}dt{font-weight:800;font-stretch:125%}dd{margin:0}
 footer{background:var(--yolk);color:#241006;--b:#241006;padding-block:clamp(80px,11vw,170px) clamp(40px,5vw,72px)}
+footer .lede{margin-top:clamp(18px,2vw,28px)}
 footer .links{margin-block:34px clamp(60px,9vw,130px)}
 .fine{font-size:15px;max-width:52em}
 
@@ -168,4 +169,5 @@ footer .links{margin-block:34px clamp(60px,9vw,130px)}
   .fan{--w:46vw;height:84vw}.fan .phone:nth-child(4){display:none}
 }
 @media(max-height:480px){#player{width:min(100vw,(100svh - 64px)*16/9)}#player .top{padding-block:4px}.picks{display:none}}
+@media(max-width:374px){footer .btn{padding:0 18px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
