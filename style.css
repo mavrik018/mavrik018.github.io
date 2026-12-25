@@ -25,16 +25,18 @@ h3{font-size:clamp(1.25rem,1.9vw,1.7rem);letter-spacing:-.02em;line-height:1.1}
 .phone img{width:100%;border:3.2cqw solid #0b0b0c;border-radius:16cqw;background:#0b0b0c;box-shadow:0 0 0 .6cqw #55565a,0 14cqw 22cqw -12cqw rgba(0,0,0,.45)}
 
 /* Opening: the whole cast on one stage */
-.hero{height:100svh;min-height:600px;max-height:1080px;position:relative;overflow:hidden;background:#fff}
+.hero{height:100svh;min-height:600px;max-height:1080px;position:relative;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .intro{padding:clamp(28px,6.5vh,72px) var(--gut) 0;text-align:center}
 h1{font-size:min(8.35vw,24vh);white-space:nowrap;letter-spacing:-.03em}
-.intro p{font-size:clamp(1.2rem,2.2vw,2rem);font-weight:500;letter-spacing:-.015em;margin-top:clamp(10px,2vh,22px)}
-.lineup{position:absolute;inset:auto 0 0;height:clamp(300px,64vh,690px);display:flex;justify-content:center;align-items:flex-start;--w:min(20.5vw,36vh)}
+.intro p{font-size:clamp(1.2rem,2.2vw,2rem);font-weight:500;letter-spacing:-.015em}
+.say{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 28px;margin-top:clamp(12px,2.4vh,26px)}
+/* The phones take the room the intro leaves, so they can never cover it */
+.lineup{position:relative;flex:1 1 0;min-height:0;margin-top:clamp(14px,3vh,34px);display:flex;justify-content:center;align-items:flex-start;--w:min(20.5vw,36vh)}
 .lineup .phone{width:var(--w);flex:none;margin-inline:calc(var(--w)*.055);translate:0 calc(var(--s,0)*1px)}
 .p1{margin-top:7vh}.p2{margin-top:1vh}.p3{margin-top:4vh}.p4{margin-top:9vh}
 .who{position:absolute;bottom:0;z-index:2;max-width:none}
 .squirrel{height:62%;left:calc(50% - var(--w)*1.72)}
-.cat{position:absolute;width:46cqw;aspect-ratio:680/760;right:10cqw;bottom:calc(100% - 3cqw);background:url(assets/cat-read.webp) center/contain no-repeat}
+.cat{position:absolute;width:40cqw;aspect-ratio:680/760;right:2cqw;bottom:calc(100% - 3cqw);background:url(assets/cat-read.webp) center/contain no-repeat}
 .lineup .chef{height:58%;left:calc(50% + var(--w)*.72)}
 @keyframes rise{from{transform:translateY(60vh)}}
 @keyframes pop{from{transform:translateY(110%)}}
@@ -67,11 +69,25 @@ h1{font-size:min(8.35vw,24vh);white-space:nowrap;letter-spacing:-.03em}
 /* Videos: a small still on the page, a proper player on request */
 .tri{width:22px;height:22px;margin:0;fill:currentColor;stroke-width:2;flex:none}
 small{font-size:.86em;font-weight:500;font-variant-numeric:tabular-nums}
-.watch{gap:10px;margin-top:clamp(12px,2.2vh,24px);padding-left:20px}
+.watch{gap:10px;padding-left:20px}
 .card{position:relative;width:min(100% - 2*var(--gut),500px,54svh);margin-inline:auto}
 .still{display:block;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 22px 40px -22px rgba(0,0,0,.5)}
 .still img{width:100%;transition:transform .7s var(--out)}.still:hover img{transform:scale(1.04)}
+/* Title on one side, video on the other; stacked on small screens */
+.head{display:grid;gap:clamp(28px,5vw,48px)}.head>div:first-child{display:grid;gap:clamp(16px,2.6vh,22px)}
+.head .card{width:min(100%,560px)}
+.sb .card{margin-top:clamp(60px,15vw,110px)}
+.em .chef{width:36%;margin:0 6% -4px auto}.em .card{margin-inline:0}
+@media(min-width:900px),(min-width:640px) and (orientation:landscape){
+  .head{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:5vw;align-items:center}
+  .head .centre{text-align:left}.head .centre .links{justify-content:flex-start}.head .centre .lede{margin:0}
+  .head .card{width:min(100%,72svh);margin:0 0 0 auto}
+  .sb h2{font-size:clamp(2.7rem,5.7vw,5.4rem)}.sb .card{margin-top:clamp(60px,6vw,100px)}
+  .em .head{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:end}.em .head .card{order:-1;margin:0 auto 0 0}.em .chef{width:27%}
+  .sb,.em,.st{padding-top:clamp(44px,9svh,120px)}
+}
 .go{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;min-height:46px;padding:0 18px 0 14px;border-radius:99px;background:rgba(18,17,16,.92);color:#fff;font-size:16px;font-weight:700}
+.go{white-space:nowrap}@media(max-height:480px){.go{font-size:14px;min-height:44px;gap:7px}}
 .watching{overflow:hidden}.watching .dock{visibility:hidden}
 #player{margin:auto;padding:0;border:0;background:none;color:#fff;max-width:none;max-height:none;width:min(94vw,1280px,(100svh - 172px)*16/9);overflow:visible}
 #player::backdrop{background:rgba(10,10,12,.97)}
@@ -85,8 +101,7 @@ small{font-size:.86em;font-weight:500;font-variant-numeric:tabular-nums}
 
 /* Study.Buddies: paper, ink and the five pastels of the 1.1.0 app */
 .sb{background:var(--paper);color:var(--navy);--b:var(--navy);padding-block:clamp(72px,9vw,130px) clamp(80px,9vw,130px);overflow:hidden}
-.sb .wrap.centre{display:grid;gap:22px}
-.sb .card{margin-top:clamp(84px,7.4vw,106px)}.lounge{position:absolute;z-index:1;right:5%;bottom:calc(100% - 5px);width:33%}
+.lounge{position:absolute;z-index:1;right:5%;bottom:calc(100% - 5px);width:33%}
 .rail{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-top:clamp(56px,7vw,110px);scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail figure{flex:0 0 clamp(270px,25vw,380px);scroll-snap-align:start;padding:clamp(28px,2.8vw,44px) clamp(26px,2.9vw,46px) clamp(36px,3.4vw,54px);display:grid;gap:26px;align-content:space-between}
@@ -100,9 +115,6 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 
 /* EasiMeal */
 .em{background:var(--red);color:#fff;--b:var(--yolk);--c:#331006;padding-block:clamp(72px,9vw,130px) clamp(80px,10vw,140px)}
-.em .head{display:flex;justify-content:space-between;align-items:flex-end;gap:4vw}
-.em .head>div:first-child{display:grid;gap:20px;padding-bottom:12px}
-.em .card{flex:0 1 500px;margin:0}.em .chef{width:38%;margin:0 6% -4px auto}
 .soon{color:var(--yolk)}
 .spin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(36px,7vw,110px);align-items:center;margin-block:clamp(80px,11vw,170px)}
 .spin h3{font-size:clamp(2.2rem,5vw,4.6rem);letter-spacing:-.035em}.spin p{font-size:1.2em;margin-block:18px 26px;max-width:22em}
@@ -115,10 +127,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 
 /* Settle */
 .st{background:var(--night);color:#fff;position:relative;overflow:hidden;padding-top:clamp(80px,10vw,150px);isolation:isolate}
-.st .wrap{display:grid;gap:20px}.st h2{font-size:clamp(4.4rem,13vw,13rem)}.st .lede{color:var(--lime)}.st .soon{color:var(--lime)}
+.st h2{font-size:clamp(4.4rem,13vw,13rem)}.st .lede{color:var(--lime)}.st .soon{color:var(--lime)}
 .st::before,.st::after{content:"";position:absolute;z-index:-1;width:130%;aspect-ratio:2.6;border-radius:50%;top:calc(100% - 23vw)}
 .st::before{background:#8fc11a;left:28%}.st::after{background:#b4f022;right:36%}
-.st .card{margin-top:clamp(30px,4vw,54px)}
 .fan{display:flex;justify-content:center;height:clamp(280px,40vw,640px);margin-top:clamp(40px,5vw,80px);--w:clamp(150px,22vw,340px)}
 .fan .phone{flex:0 0 var(--w);margin-inline:clamp(6px,1vw,16px);translate:0 calc((1 - var(--p,1))*var(--d,60px))}
 .fan .phone img{border-bottom:0;border-radius:16cqw 16cqw 0 0}
@@ -157,14 +168,12 @@ footer .links{margin-block:34px clamp(60px,9vw,130px)}
 }
 @media(max-width:899px) and (orientation:portrait){
   .hero{max-height:none}h1{font-size:15.4vw;line-height:.92}h1 span{display:block}
-  .lineup{--w:min(43vw,29svh);height:59svh}.lineup .phone{margin-inline:calc(var(--w)*-.1)}.p2,.p3{z-index:1}
+  .lineup{--w:min(43vw,29svh);margin-top:calc(var(--w)*.36)}.lineup .phone{margin-inline:calc(var(--w)*-.1)}.p2,.p3{z-index:1}
   .squirrel{height:43%;left:-3vw}.lineup .chef{height:38%;left:auto;right:-3vw;z-index:3}
   .p4{z-index:2}.p4 .cat{width:42cqw;right:auto;left:-38cqw;bottom:calc(100% + 5vh - 3cqw)}
 }
-@media(min-width:641px) and (max-width:899px) and (orientation:portrait){.lineup{height:57svh}}
 @media(max-width:640px){
   body{font-size:17px}
-  .em .head{display:grid;gap:0}.em .card{width:100%}.em .chef{width:42%;margin-top:4px}
   .picks{display:grid;grid-template-columns:1fr 1fr}#player{width:100vw}#player .top,.picks{padding-inline:16px}
   .rail figure{flex-basis:74vw}
   .trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;max-width:none;padding:0 var(--gut) 40px;gap:20px;scrollbar-width:none}.trio figure{flex:0 0 62vw;scroll-snap-align:center;margin:0!important}

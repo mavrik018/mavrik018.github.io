@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#knowitwhere">Skip to the apps</a>
@@ -25,8 +25,8 @@
 <header class="hero" id="top">
   <div class="intro">
     <h1><span>Abdullah</span> <span>Mahmood</span></h1>
-    <p>I design, build and ship mobile apps.</p>
-    <a class="btn watch" href="assets/reel.mp4" data-film="reel"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Watch the reel <small>0:28</small></a>
+    <div class="say"><p>I design, build and ship mobile apps.</p>
+    <a class="btn watch" href="assets/reel.mp4" data-film="reel"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Watch the reel <small>0:28</small></a></div>
   </div>
   <div class="lineup" aria-hidden="true">
     <div class="phone p1"><img src="assets/kiw-2.webp" alt=""></div>
@@ -60,7 +60,8 @@
 </section>
 
 <section class="sb" id="studybuddies" aria-labelledby="t-sb">
-  <div class="wrap centre">
+  <div class="wrap head">
+  <div class="centre">
     <h2 id="t-sb">Study.Buddies</h2>
     <p class="lede">Turns your own messy notes into tests, flashcards and a podcast.</p>
     <p class="links"><a class="btn" href="https://apps.apple.com/us/app/study-buddies-ai-exam-prep/id6799206015">View on the App Store</a><a href="https://usestudybuddies.com">Visit the website</a></p>
@@ -68,6 +69,7 @@
   <div class="card">
     <img class="lounge" src="assets/cat-lounge.webp" width="760" height="474" alt="The Study.Buddies cat, lying on top of the video">
     <a class="still" href="assets/studybuddies.mp4" data-film="studybuddies"><img src="assets/sb-poster.webp" width="1600" height="900" alt=""><span class="go"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Watch Study.Buddies</span> <small>0:33</small></span></a>
+  </div>
   </div>
   <div class="rail" id="rail" tabindex="0" role="region" aria-label="Study.Buddies screenshots, scrolls sideways">
     <figure class="sky"><figcaption><b>Record it</b> Mark the key moments as they happen.</figcaption><div class="phone"><img loading="lazy" src="assets/sb-record.webp" width="660" height="1434" alt="Recording a lecture, with key moments marked"></div></figure>
@@ -106,7 +108,8 @@
 </section>
 
 <section class="st" id="settle" aria-labelledby="t-st">
-  <div class="wrap centre">
+  <div class="wrap head">
+  <div class="centre">
     <h2 id="t-st">Settle</h2>
     <p class="lede">Split bills. Share a list. Stay friends.</p>
     <p class="links"><span class="soon">Coming soon</span><a href="https://github.com/mavrik018/settle">How it works</a></p>
@@ -117,6 +120,7 @@
     <div class="phone"><img loading="lazy" src="assets/st-1.webp" width="620" height="1202" alt="Balances showing who owes what"></div>
     <div class="phone"><img loading="lazy" src="assets/st-4.webp" width="620" height="1202" alt="Home screen with the amount owed and the monthly budget"></div>
     <div class="phone"><img loading="lazy" src="assets/st-2.webp" width="620" height="1202" alt="Adding a grocery expense"></div>
+  </div>
   </div>
 </section>
 
@@ -176,6 +180,6 @@
     <button type="button" data-pick="settle" data-poster="st-poster" data-name="Settle">Settle</button>
   </div>
 </dialog>
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
