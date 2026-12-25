@@ -26,21 +26,33 @@
   addEventListener('resize', queue);
   draw();
 
-  // Films play only while they are on screen.
-  const films = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => {
-    if (on && !still) v.play().catch(() => {}); else v.pause();
-  }), { threshold: .35 });
-  $$('video.loop').forEach((v) => { if (still) v.controls = true; films.observe(v); });
-
-  // Only one film has sound at a time.
-  const talkies = $$('.film').map((box) => ({ v: $('video', box), b: $('.sound', box) }));
-  const speak = ({ v, b }, on) => { v.muted = !on; b.textContent = on ? 'Turn sound off' : 'Play with sound'; b.setAttribute('aria-pressed', on); };
-  talkies.forEach((t) => t.b.addEventListener('click', () => {
-    const on = t.v.muted;
-    talkies.forEach((o) => speak(o, o === t && on));
-    if (on) t.v.currentTime = 0;
-    t.v.play().catch(() => {});
-  }));
+  // Videos never start by themselves. A card opens the player, which has the
+  // browser's own controls: pause, seek, volume, full screen and keyboard keys.
+  // Without script, or without <dialog>, each card is a plain link to its video.
+  const box = $('#player');
+  if (box.showModal) {
+    const film = $('video', box), picks = $$('[data-pick]', box);
+    const load = (id) => {
+      const b = picks.find((x) => x.dataset.pick === id);
+      picks.forEach((x) => x.setAttribute('aria-pressed', x === b));
+      $('#now').textContent = b.dataset.name;
+      film.poster = `assets/${b.dataset.poster}.webp`;
+      film.src = `assets/${id}.mp4`;
+      film.play().catch(() => {});
+    };
+    $$('[data-film]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      box.showModal();
+      document.documentElement.classList.add('watching');
+      load(a.dataset.film);
+      film.focus({ preventScroll: true });
+    }));
+    picks.forEach((b) => b.addEventListener('click', () => load(b.dataset.pick)));
+    $('#shut').addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    box.addEventListener('close', () => { film.pause(); film.removeAttribute('src'); film.load(); document.documentElement.classList.remove('watching'); });
+  }
 
   // The wheel's six segments, clockwise from the pointer, named as in the app.
   const meals = ['Chef’s Surprise', 'Spicy Kick', 'Cosy & Smoky', 'Sweet Treat', 'Quick Bite', 'Chef’s Gamble'];

@@ -26,6 +26,7 @@
   <div class="intro">
     <h1><span>Abdullah</span> <span>Mahmood</span></h1>
     <p>I design, build and ship mobile apps.</p>
+    <a class="btn watch" href="assets/reel.mp4" data-film="reel"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Watch the reel <small>0:28</small></a>
   </div>
   <div class="lineup" aria-hidden="true">
     <div class="phone p1"><img src="assets/kiw-2.webp" alt=""></div>
@@ -38,11 +39,6 @@
 </header>
 
 <main>
-<section class="film reel" id="reel" aria-label="All four apps in 28 seconds">
-  <video class="loop" muted loop playsinline preload="none" poster="assets/reel-poster.webp" width="1920" height="1080" aria-label="A phone turning through KnowItWhere, Study.Buddies, EasiMeal and Settle"><source src="assets/reel.mp4" type="video/mp4"></video>
-  <button type="button" class="sound" aria-pressed="false">Play with sound</button>
-</section>
-
 <section class="kiw" id="knowitwhere" aria-labelledby="t-kiw">
   <div class="stage wrap">
     <div class="copy">
@@ -69,10 +65,9 @@
     <p class="lede">Turns your own messy notes into tests, flashcards and a podcast.</p>
     <p class="links"><a class="btn" href="https://apps.apple.com/us/app/study-buddies-ai-exam-prep/id6799206015">View on the App Store</a><a href="https://usestudybuddies.com">Visit the website</a></p>
   </div>
-  <div class="film wrap">
-    <img class="lounge" src="assets/cat-lounge.webp" width="760" height="474" alt="The Study.Buddies cat, lying on top of the film">
-    <video class="loop" muted loop playsinline preload="none" poster="assets/sb-poster.webp" width="1920" height="1080" aria-label="Study.Buddies launch video"><source src="assets/studybuddies.mp4" type="video/mp4"></video>
-    <button type="button" class="sound" aria-pressed="false">Play with sound</button>
+  <div class="card">
+    <img class="lounge" src="assets/cat-lounge.webp" width="760" height="474" alt="The Study.Buddies cat, lying on top of the video">
+    <a class="still" href="assets/studybuddies.mp4" data-film="studybuddies"><img src="assets/sb-poster.webp" width="1600" height="900" alt=""><span class="go"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Watch Study.Buddies</span> <small>0:33</small></span></a>
   </div>
   <div class="rail" id="rail" tabindex="0" role="region" aria-label="Study.Buddies screenshots, scrolls sideways">
     <figure class="sky"><figcaption><b>Record it</b> Mark the key moments as they happen.</figcaption><div class="phone"><img loading="lazy" src="assets/sb-record.webp" width="660" height="1434" alt="Recording a lecture, with key moments marked"></div></figure>
@@ -94,11 +89,10 @@
     <div><h2 id="t-em">EasiMeal</h2>
     <p class="lede">Tick what’s in your kitchen. Get dinner.</p>
     <p class="links"><span class="soon">Coming soon</span><a href="https://github.com/mavrik018/easimeal">How it works</a></p></div>
-    <img class="chef" src="assets/chef.webp" width="493" height="600" loading="lazy" alt="EasiMeal’s chef, waving">
-  </div>
-  <div class="film wrap">
-    <video class="loop" muted loop playsinline preload="none" poster="assets/em-poster.webp" width="1920" height="1080" aria-label="EasiMeal launch video"><source src="assets/easimeal.mp4" type="video/mp4"></video>
-    <button type="button" class="sound" aria-pressed="false">Play with sound</button>
+    <div class="card">
+      <img class="chef" src="assets/chef.webp" width="493" height="600" loading="lazy" alt="EasiMeal’s chef, waving">
+      <a class="still" href="assets/easimeal.mp4" data-film="easimeal"><img src="assets/em-still.webp" width="1600" height="900" alt=""><span class="go"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Watch EasiMeal</span> <small>0:29</small></span></a>
+    </div>
   </div>
   <div class="wrap spin">
     <div class="wheel"><img id="disc" src="assets/wheel-disc.webp" width="900" height="900" loading="lazy" alt="EasiMeal’s wheel with six kinds of meal"><img class="hub" src="assets/wheel-hub.webp" alt=""><img class="ptr" src="assets/wheel-pointer.webp" alt=""></div>
@@ -117,10 +111,7 @@
     <p class="lede">Split bills. Share a list. Stay friends.</p>
     <p class="links"><span class="soon">Coming soon</span><a href="https://github.com/mavrik018/settle">How it works</a></p>
   </div>
-  <div class="film">
-    <video class="loop" muted loop playsinline preload="none" poster="assets/st-poster.webp" width="1920" height="1080" aria-label="Settle launch video"><source src="assets/settle.mp4" type="video/mp4"></video>
-    <button type="button" class="sound" aria-pressed="false">Play with sound</button>
-  </div>
+  <div class="card"><a class="still" href="assets/settle.mp4" data-film="settle"><img src="assets/st-poster.webp" width="1600" height="900" alt=""><span class="go"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Watch Settle</span> <small>0:25</small></span></a></div>
   <div class="fan">
     <div class="phone"><img loading="lazy" src="assets/st-3.webp" width="620" height="1202" alt="Shared shopping list showing who is getting each item"></div>
     <div class="phone"><img loading="lazy" src="assets/st-1.webp" width="620" height="1202" alt="Balances showing who owes what"></div>
@@ -175,6 +166,16 @@
   <a href="#settle"><img src="assets/icon-st.webp" alt=""><span>Settle</span></a>
   <a class="hi" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Contact</span></a>
 </nav>
+<dialog id="player" aria-labelledby="now">
+  <div class="top"><p id="now"></p><button type="button" id="shut" aria-label="Close the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <video controls playsinline preload="metadata" width="1920" height="1080"></video>
+  <div class="picks" role="group" aria-label="Choose a video">
+    <button type="button" data-pick="reel" data-poster="reel-poster" data-name="All four apps">All four apps</button>
+    <button type="button" data-pick="studybuddies" data-poster="sb-poster" data-name="Study.Buddies">Study.Buddies</button>
+    <button type="button" data-pick="easimeal" data-poster="em-still" data-name="EasiMeal">EasiMeal</button>
+    <button type="button" data-pick="settle" data-poster="st-poster" data-name="Settle">Settle</button>
+  </div>
+</dialog>
 <script src="script.js"></script>
 </body>
 </html>
