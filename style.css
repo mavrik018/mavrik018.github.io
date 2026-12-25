@@ -140,7 +140,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 
 /* The rest */
 .me h2{font-size:clamp(2.2rem,5vw,4.8rem)}
-.hello{width:min(100%,400px);margin-inline:auto}
+.hello{width:min(100%,430px,66svh);border-radius:28px;margin-inline:auto}
 .me{padding-block:clamp(80px,10vw,150px)}
 .me .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center}
 .me .wrap>div{display:grid;gap:22px}
@@ -153,7 +153,7 @@ footer .links{margin-block:34px clamp(60px,9vw,130px)}
 
 @media(max-width:899px){
   
-  .me .wrap{grid-template-columns:1fr}.hello{width:min(62vw,300px)}
+  .me .wrap{grid-template-columns:1fr}.hello{width:min(100%,340px);margin-inline:0}
 }
 @media(max-width:899px) and (orientation:portrait){
   .hero{max-height:none}h1{font-size:15.4vw;line-height:.92}h1 span{display:block}
