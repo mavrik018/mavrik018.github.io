@@ -68,12 +68,4 @@
 
   const rail = $('#rail');
   $$('.arrows button').forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: b.dataset.by * rail.clientWidth * .7, behavior: still ? 'auto' : 'smooth' })));
-
-  // The dock marks the app you are looking at.
-  const tabs = new Map($$('.dock a').map((a) => [a.hash.slice(1), a]));
-  const seen = new IntersectionObserver((es) => es.forEach((e) => {
-    const a = tabs.get(e.target.id);
-    if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-  }), { rootMargin: '-50% 0px -49% 0px' });
-  tabs.forEach((_, id) => seen.observe(document.getElementById(id)));
 }
