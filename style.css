@@ -89,6 +89,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .film{position:relative}
 .film video{width:100%;border-radius:clamp(16px,2.6vw,36px);background:var(--k,#7d2610)}
 .sb .film{--k:var(--navy)}
+.reel{--k:var(--yolk);background:var(--yolk)}.reel video{border-radius:0}
 .sound{position:absolute;right:clamp(12px,2vw,26px);bottom:clamp(12px,2vw,26px);font:inherit;font-size:16px;font-weight:700;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:#331006;color:#fff;cursor:pointer}
 .sb .sound{background:#fde98f;color:var(--navy)}.st .sound{background:#17181a}
 .spin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(36px,7vw,110px);align-items:center;margin-block:clamp(80px,11vw,170px)}
@@ -152,7 +153,7 @@ footer .links{margin-block:34px clamp(60px,9vw,130px)}
 @media(max-width:640px){
   body{font-size:17px}
   .rail figure{flex-basis:74vw}.lounge{width:40vw}
-  .film .sound{position:static;display:block;margin:16px auto 0}.st .sound{background:var(--lime);color:#17181a}
+  .film .sound{position:static;display:block;margin:16px auto 0}.st .sound{background:var(--lime);color:#17181a}.reel{padding-bottom:20px}
   .trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;max-width:none;padding:0 var(--gut) 40px;gap:20px;scrollbar-width:none}.trio figure{flex:0 0 62vw;scroll-snap-align:center;margin:0!important}
   .fan{--w:46vw;height:84vw}.fan .phone:nth-child(4){display:none}
   .shelf{grid-template-columns:1fr 1fr;gap:44px 22px}
