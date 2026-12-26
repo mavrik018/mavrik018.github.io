@@ -68,4 +68,21 @@
 
   const rail = $('#rail');
   $$('.arrows button').forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: b.dataset.by * rail.clientWidth * .7, behavior: still ? 'auto' : 'smooth' })));
+
+  // Page dots for the rows you can swipe on a phone.
+  [rail, $('.trio'), $('.kiw .screens')].forEach((row) => {
+    const items = [...row.children], dots = document.createElement('div');
+    dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true');
+    dots.append(...items.map(() => document.createElement('i')));
+    row.after(dots);
+    const mark = () => {
+      const mid = row.getBoundingClientRect().left + row.clientWidth / 2;
+      const off = items.map((x) => { const r = x.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid); });
+      const at = off.indexOf(Math.min(...off));
+      [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at));
+    };
+    row.addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
+  });
 }
